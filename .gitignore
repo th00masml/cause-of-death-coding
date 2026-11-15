@@ -10,3 +10,13 @@ paper/*.blg
 paper/*.pdf
 paper/hard_table.tex
 paper/*.bbl
+venv/
+.vocab_cache/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.gguf
+*.pt
