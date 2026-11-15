@@ -23,7 +23,7 @@ and settles for lay categories a non-expert can tell apart:
 Source scan (public domain): Internet Archive,
 https://archive.org/details/economicwritings02pett (Graunt's 1662
 Observations, reprinted). Graunt d. 1674; the source is public domain.
-See DATA-LICENSES.md.
+See data-licences.md.
 
 ## The bound and the capability
 
@@ -50,7 +50,7 @@ strings" (Reid, Garrett, Hiltunen Maltesdotter, Univ. Cambridge, 2024),
 **CC-BY 4.0**. 3,306 historic English cause-of-death strings, each with an
 ICD10h code. We derive the broad ICD-10 **chapter** (~20 classes:
 Infectious, Neoplasm, Circulatory, Respiratory, Digestive, Ill-defined,
-Injury, ...) from each code as the label. See DATA-LICENSES.md.
+Injury, ...) from each code as the label. See data-licences.md.
 
 ## Task, split, baselines, kill criterion (fixed before any model run)
 
@@ -111,5 +111,5 @@ outcome can be read together:
    injury in a separate `ICD10hInjury` column. The 22-chapter label list
    was fixed from the ICD-10 chapter structure before the data were
    inspected, so Injury remained in the prompt as a distractor. The
-   consequences are quantified in `RESULTS.md` as a post hoc analysis and
+   consequences are quantified in `results_stating.md` as a post hoc analysis and
    do not alter the primary verdict.

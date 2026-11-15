@@ -13,7 +13,8 @@ quoted problem statement.
 
 A. Reid, E. Garrett, M. Hiltunen Maltesdotter, "Historic cause of death
 coding and classification scheme for individual-level causes of death --
-English language historic strings" (University of Cambridge, 2024).
+English language historic strings", version 2 (University of Cambridge,
+2025; scheme release 2024.2).
 **CC-BY 4.0**. DOI: 10.17863/CAM.109962.2
 - File used: ICD10H_HISTORICSTRINGSENGLISH_2024.2.txt (3,306 strings).
 - https://www.repository.cam.ac.uk/items/5e006e8c-a78a-4693-b851-aabbdc08755f
@@ -26,6 +27,10 @@ English language historic strings" (University of Cambridge, 2024).
 - Local model via Ollama.
 - Commercial model via an authenticated CLI session, with no API key required.
   Single-sample outputs are cached under `outputs/`.
+
+## 4. Code
+
+The code in `src/` is MIT-licensed (see `LICENSE`).
 
 
 `data/raw/` (the ICD10h file) is gitignored; CC-BY and re-downloadable.

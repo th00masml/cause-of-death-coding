@@ -239,6 +239,26 @@ acc, 0.689 macro-F1 with the commercial model; 0.730 with the local one.
 Best post hoc τ = 0.65 gives 0.780 (chosen on the test set; an upper
 bound). Oracle union of dictionary and commercial model: 0.877.
 
+**Hybrid uncertainty (added Nov 2026).** τ=0.5 hybrid: 0.750, bootstrap
+CI [0.700, 0.797]; vs fuzzy +0.043, paired CI [+0.02, +0.07], exact
+McNemar p=0.001 (14 gained, 1 lost). The hybrid equals the dictionary on
+every non-HARD string, so this is the HARD gain scaled by 33/300, not
+independent evidence. It is the configuration to use in practice.
+
+**Sensitivity of the HARD cut (added Nov 2026, post hoc).** The 0.5 cut
+was preregistered; 0.4 and 0.6 are robustness checks only.
+
+| cut | n | fuzzy | Sonnet 5 | diff [95% CI] | discordant (fuzzy/Sonnet) | McNemar p | hybrid |
+|---|---:|---:|---:|---|---|---:|---:|
+| 0.4 | 16 | 0.188 | 0.875 | +0.688 [+0.438, +0.875] | 0 / 11 | 0.001 | 0.743 |
+| **0.5** | 33 | 0.364 | 0.758 | +0.394 [+0.212, +0.576] | 1 / 14 | 0.001 | 0.750 |
+| 0.6 | 69 | 0.493 | 0.696 | +0.203 [+0.072, +0.348] | 6 / 20 | 0.009 | 0.753 |
+
+Direction and significance hold at every cut; the size does not. Quote
++0.39 with "at the preregistered 0.5 cut", not as a general figure for
+novel strings. At 0.6, folded Sonnet is 0.754. All numbers in
+`outputs/paper_stats.json` (`hard_cut_sensitivity`, `hybrid_tau05_sonnet5`).
+
 ## Primary vs exploratory claims
 
 The preregistered **primary endpoint** is full-test accuracy on the 300

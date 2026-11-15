@@ -47,12 +47,30 @@ but whether it helps in the cases where dictionary-based methods break.
 
 ## Key result
 
-The core finding is nuanced rather than sensational: fuzzy lookup remains
-extremely strong on familiar historical strings, while the model-based
-approach adds meaningful value on the harder novel-term cases where direct
-lookup is weak. In other words: **simple retrieval beats the LLM overall,
-but the frontier model helps on genuinely novel historical terms.** That
-is the practical insight this project is designed to surface.
+The preregistered test failed. A fuzzy char-3gram dictionary lookup
+reaches 0.707 accuracy on 300 held-out strings. Claude Sonnet 5, given
+only the string and the chapter list, reaches 0.667. The kill criterion
+asked for 0.757.
+
+Part of that gap is an artefact of the label list. It offered the models
+an Injury chapter that ICD10h never uses as a primary code, so the
+dictionary can never emit it and can never get it wrong. Sonnet used it
+15 times. Fold Injury into External cause and Sonnet reaches 0.713
+against 0.707 (exact McNemar p=0.92). A tie, and still a fail.
+
+The preregistered secondary endpoint goes the other way. On the 33
+strings with no close dictionary neighbour (best similarity < 0.5) the
+dictionary falls to 0.364 and Sonnet holds 0.758 (+0.39, paired CI
+0.21 to 0.58). n is small and the paired tests were added afterwards.
+Moving the cut to 0.4 or 0.6 keeps the direction (+0.69 at n=16, +0.20
+at n=69) but not the size, so +0.39 should be quoted together with its
+cut.
+
+What to actually use: the routed hybrid. Dictionary when the best
+similarity is at least 0.5, Sonnet otherwise. 0.750 (CI 0.70 to 0.80),
++0.043 over the dictionary alone (paired CI 0.02 to 0.07), no tuning.
+Its gain is the HARD gain spread over 300 strings, not separate
+evidence, and it would need a bigger tail set to firm up.
 
 ## Task
 
@@ -71,17 +89,16 @@ The write-up is in `paper/` (`main.tex`, `refs.bib`, figures). Every
 number in it is recomputed from the cached outputs by
 `src/analysis_paper.py`, which also writes `outputs/paper_stats.json`.
 
-Two things the preprint adds over `results_stating.md`: a third of the frontier
-model's errors are ICD10h coding conventions rather than medical errors
-(the scheme never uses the Injury chapter in its primary column; merging
-Injury into ExternalCause lifts the model from 0.667 to 0.713), and a
-similarity-routed dictionary-then-model hybrid reaches 0.750 with the
-preregistered cut and no tuning.
+Beyond `results_stating.md` the preprint reports every headline under
+both scorings (preregistered labels, Injury folded), the HARD comparison
+at cuts 0.4/0.5/0.6, a bootstrap CI for the routed hybrid, and an error
+analysis: a third of Sonnet's errors are ICD10h coding conventions
+rather than medical errors.
 
 ## Repository layout
 
 - Problem definition and preregistered protocol: `problem_statement.md`
-- Data provenance and licensing: `data-licences.md`
+- Data provenance and licensing: `data-licences.md` (code: MIT, see `LICENSE`)
 - Evaluation results and verdict: `results_stating.md`
 - Preprint source and figures: `paper/`
 - Source code: `src/`
@@ -103,6 +120,7 @@ python score.py local && python score.py comm
 python probe.py
 python report.py
 python analysis_paper.py            # exploratory stats + figures for paper/
+python variance.py comm 5 --subset hard   # optional: run-to-run variation (k=5 repeats)
 ```
 
 Note on the memorization probe: the 2026-08-09 run received empty
