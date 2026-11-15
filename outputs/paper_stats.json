@@ -77,12 +77,12 @@
    0.019
   ],
   "B_fuzzy": [
-   0.6348013240904847,
+   0.6348013240904846,
    0.558,
    0.703
   ],
   "M_local_qwen14b": [
-   0.5678124790308592,
+   0.5678124790308593,
    0.499,
    0.635
   ],
@@ -124,7 +124,7 @@
    "mcnemar_exact_p": 0.015432364507309008
   },
   "macro_f1": {
-   "diff": 0.07425405638293847,
+   "diff": 0.07425405638293858,
    "ci95": [
     -0.017,
     0.156
@@ -312,63 +312,63 @@
  },
  "per_chapter_f1": {
   "B_fuzzy": {
+   "Ear": 0.0,
+   "Blood": 0.5,
+   "Ill-defined": 0.5526315789473684,
+   "Musculoskeletal": 0.7272727272727274,
+   "Pregnancy": 0.8333333333333334,
+   "ExternalCause": 0.8405797101449275,
+   "Congenital": 0.7499999999999999,
+   "Endocrine/metabolic": 0.3333333333333333,
+   "Nervous": 0.7586206896551724,
+   "Digestive": 0.7719298245614036,
+   "Genitourinary": 0.5365853658536585,
+   "Skin": 0.5384615384615384,
+   "Mental": 0.5714285714285715,
+   "Neoplasm": 0.888888888888889,
+   "Infectious": 0.7951807228915664,
    "Circulatory": 0.8260869565217391,
    "Perinatal": 0.7142857142857143,
-   "Nervous": 0.7586206896551724,
-   "Musculoskeletal": 0.7272727272727274,
-   "Blood": 0.5,
-   "Endocrine/metabolic": 0.3333333333333333,
-   "Congenital": 0.7499999999999999,
-   "Neoplasm": 0.888888888888889,
-   "Ear": 0.0,
-   "Genitourinary": 0.5365853658536585,
-   "Mental": 0.5714285714285715,
-   "ExternalCause": 0.8405797101449275,
-   "Skin": 0.5384615384615384,
-   "Infectious": 0.7951807228915664,
-   "Ill-defined": 0.5526315789473684,
-   "Pregnancy": 0.8333333333333334,
-   "Digestive": 0.7719298245614036,
    "Respiratory": 0.4878048780487804
   },
   "M_local_qwen14b": {
+   "Ear": 0.6666666666666666,
+   "Blood": 0.5,
+   "Ill-defined": 0.30000000000000004,
+   "Musculoskeletal": 0.8,
+   "Pregnancy": 0.5,
+   "ExternalCause": 0.052631578947368425,
+   "Congenital": 0.8000000000000002,
+   "Endocrine/metabolic": 0.4,
+   "Nervous": 0.6666666666666667,
+   "Digestive": 0.6666666666666666,
+   "Genitourinary": 0.744186046511628,
+   "Skin": 0.631578947368421,
+   "Mental": 0.5454545454545454,
+   "Neoplasm": 0.88,
+   "Infectious": 0.5625000000000001,
    "Circulatory": 0.6666666666666667,
    "Perinatal": 0.22222222222222224,
-   "Nervous": 0.6666666666666667,
-   "Musculoskeletal": 0.8,
-   "Blood": 0.5,
-   "Endocrine/metabolic": 0.4,
-   "Congenital": 0.8000000000000002,
-   "Neoplasm": 0.88,
-   "Ear": 0.6666666666666666,
-   "Genitourinary": 0.744186046511628,
-   "Mental": 0.5454545454545454,
-   "ExternalCause": 0.052631578947368425,
-   "Skin": 0.631578947368421,
-   "Infectious": 0.5625000000000001,
-   "Ill-defined": 0.30000000000000004,
-   "Pregnancy": 0.5,
-   "Digestive": 0.6666666666666666,
    "Respiratory": 0.6153846153846154
   },
   "M_comm_sonnet5": {
+   "Ear": 0.8571428571428571,
+   "Blood": 0.6666666666666666,
+   "Ill-defined": 0.2564102564102564,
+   "Musculoskeletal": 0.7500000000000001,
+   "Pregnancy": 0.6666666666666666,
+   "ExternalCause": 0.6896551724137931,
+   "Congenital": 0.9090909090909091,
+   "Endocrine/metabolic": 0.5714285714285715,
+   "Nervous": 0.6111111111111112,
+   "Digestive": 0.6133333333333333,
+   "Genitourinary": 0.8181818181818182,
+   "Skin": 0.6,
+   "Mental": 0.8571428571428571,
+   "Neoplasm": 0.962962962962963,
+   "Infectious": 0.6086956521739131,
    "Circulatory": 0.7169811320754716,
    "Perinatal": 0.8333333333333333,
-   "Nervous": 0.6111111111111112,
-   "Musculoskeletal": 0.7500000000000001,
-   "Blood": 0.6666666666666666,
-   "Endocrine/metabolic": 0.5714285714285715,
-   "Congenital": 0.9090909090909091,
-   "Neoplasm": 0.962962962962963,
-   "Ear": 0.8571428571428571,
-   "Genitourinary": 0.8181818181818182,
-   "Mental": 0.8571428571428571,
-   "ExternalCause": 0.6896551724137931,
-   "Skin": 0.6,
-   "Infectious": 0.6086956521739131,
-   "Ill-defined": 0.2564102564102564,
-   "Pregnancy": 0.6666666666666666,
-   "Digestive": 0.6133333333333333,
    "Respiratory": 0.7741935483870969
   }
  },
@@ -1310,5 +1310,70 @@
   },
   "fuzzy_correct_count": 212,
   "hybrid_tau_0.5_sonnet5_folded": 0.75
+ },
+ "hard_cut_sensitivity": {
+  "note": "HARD cut fixed at 0.5 in problem_statement.md; 0.4 and 0.6 are post hoc robustness checks",
+  "0.4": {
+   "n": 16,
+   "fuzzy": 0.1875,
+   "sonnet5": 0.875,
+   "sonnet5_folded": 0.875,
+   "diff": 0.6875,
+   "diff_ci95": [
+    0.438,
+    0.875
+   ],
+   "fuzzy_only": 0,
+   "sonnet5_only": 11,
+   "mcnemar_exact_p": 0.0009765625,
+   "hybrid_sonnet5_acc": 0.7433333333333333
+  },
+  "0.5": {
+   "n": 33,
+   "fuzzy": 0.36363636363636365,
+   "sonnet5": 0.7575757575757576,
+   "sonnet5_folded": 0.7575757575757576,
+   "diff": 0.3939393939393939,
+   "diff_ci95": [
+    0.212,
+    0.576
+   ],
+   "fuzzy_only": 1,
+   "sonnet5_only": 14,
+   "mcnemar_exact_p": 0.0009765625,
+   "hybrid_sonnet5_acc": 0.75
+  },
+  "0.6": {
+   "n": 69,
+   "fuzzy": 0.4927536231884058,
+   "sonnet5": 0.6956521739130435,
+   "sonnet5_folded": 0.7536231884057971,
+   "diff": 0.20289855072463764,
+   "diff_ci95": [
+    0.072,
+    0.348
+   ],
+   "fuzzy_only": 6,
+   "sonnet5_only": 20,
+   "mcnemar_exact_p": 0.009355306625366211,
+   "hybrid_sonnet5_acc": 0.7533333333333333
+  }
+ },
+ "hybrid_tau05_sonnet5": {
+  "acc": 0.75,
+  "ci95": [
+   0.7,
+   0.797
+  ],
+  "macro_f1": 0.6892832085504617,
+  "diff_vs_fuzzy": 0.043333333333333335,
+  "diff_ci95": [
+   0.02,
+   0.07
+  ],
+  "fuzzy_only": 1,
+  "hybrid_only": 14,
+  "mcnemar_exact_p": 0.0009765625,
+  "note": "the hybrid equals the dictionary on non-HARD strings, so its gain over the dictionary is the HARD gain scaled by 33/300, not independent evidence"
  }
 }

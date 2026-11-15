@@ -154,6 +154,33 @@ for m in ["M_comm_sonnet5", "M_local_qwen14b"]:
 STATS["folded"]["fuzzy_correct_count"] = int((P["B_fuzzy"] == g).sum())
 STATS["folded"]["hybrid_tau_0.5_sonnet5_folded"] = acc(np.where(sim >= 0.5, P["B_fuzzy"], np.where(P["M_comm_sonnet5"] == "Injury", "ExternalCause", P["M_comm_sonnet5"])))
 
+print("== sensitivity of the HARD cut (preregistered at 0.5) ==")
+STATS["hard_cut_sensitivity"] = {"note": "HARD cut fixed at 0.5 in problem_statement.md; 0.4 and 0.6 are post hoc robustness checks"}
+for cut in [0.4, 0.5, 0.6]:
+    idx = np.where(sim < cut)[0]
+    pf = np.where(P["M_comm_sonnet5"] == "Injury", "ExternalCause", P["M_comm_sonnet5"])
+    r = np.random.default_rng(0)
+    dd = [(P["M_comm_sonnet5"][s] == g[s]).mean() - (P["B_fuzzy"][s] == g[s]).mean() for s in (r.choice(idx, len(idx)) for _ in range(5000))]
+    ao, bo, pv = mcnemar_exact(P["B_fuzzy"], P["M_comm_sonnet5"], idx)
+    STATS["hard_cut_sensitivity"][f"{cut:.1f}"] = {
+        "n": int(len(idx)), "fuzzy": acc(P["B_fuzzy"], idx), "sonnet5": acc(P["M_comm_sonnet5"], idx),
+        "sonnet5_folded": acc(pf, idx), "diff": acc(P["M_comm_sonnet5"], idx) - acc(P["B_fuzzy"], idx),
+        "diff_ci95": np.percentile(dd, [2.5, 97.5]).round(3).tolist(), "fuzzy_only": ao, "sonnet5_only": bo, "mcnemar_exact_p": pv,
+        "hybrid_sonnet5_acc": acc(np.where(sim >= cut, P["B_fuzzy"], P["M_comm_sonnet5"]))}
+    print(f"cut {cut:.1f} n={len(idx):3d} fuzzy {acc(P['B_fuzzy'], idx):.3f} sonnet {acc(P['M_comm_sonnet5'], idx):.3f} "
+          f"diff {acc(P['M_comm_sonnet5'], idx) - acc(P['B_fuzzy'], idx):+.3f} CI {np.percentile(dd, [2.5, 97.5]).round(3)} McNemar {ao} vs {bo} p={pv:.4f}")
+
+print("== tau=0.5 hybrid with uncertainty ==")
+h = np.where(sim >= 0.5, P["B_fuzzy"], P["M_comm_sonnet5"])
+r = np.random.default_rng(0)
+dd = [(h[s] == g[s]).mean() - (P["B_fuzzy"][s] == g[s]).mean() for s in (r.choice(ALL, len(ALL)) for _ in range(5000))]
+ao, bo, pv = mcnemar_exact(P["B_fuzzy"], h, ALL)
+STATS["hybrid_tau05_sonnet5"] = {"acc": acc(h), "ci95": boot_acc(h, ALL).round(3).tolist(), "macro_f1": macro_f1(h),
+    "diff_vs_fuzzy": acc(h) - acc(P["B_fuzzy"]), "diff_ci95": np.percentile(dd, [2.5, 97.5]).round(3).tolist(),
+    "fuzzy_only": ao, "hybrid_only": bo, "mcnemar_exact_p": pv,
+    "note": "the hybrid equals the dictionary on non-HARD strings, so its gain over the dictionary is the HARD gain scaled by 33/300, not independent evidence"}
+print(STATS["hybrid_tau05_sonnet5"])
+
 json.dump(STATS, open(os.path.join(OUT, "paper_stats.json"), "w"), indent=1, default=float)
 print("wrote outputs/paper_stats.json")
 
