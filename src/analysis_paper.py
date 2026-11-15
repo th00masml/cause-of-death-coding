@@ -181,6 +181,28 @@ STATS["hybrid_tau05_sonnet5"] = {"acc": acc(h), "ci95": boot_acc(h, ALL).round(3
     "note": "the hybrid equals the dictionary on non-HARD strings, so its gain over the dictionary is the HARD gain scaled by 33/300, not independent evidence"}
 print(STATS["hybrid_tau05_sonnet5"])
 
+vpath = os.path.join(OUT, "variance_comm.jsonl")
+if os.path.exists(vpath):
+    print("== run-to-run variation, Sonnet 5 on HARD (variance.py, Nov 2026) ==")
+    V = collections.defaultdict(dict)
+    for line in open(vpath, encoding="utf-8"):
+        r = json.loads(line)
+        V[r["rep"]][r["i"]] = r["pred"]
+    reps = sorted(V)
+    accs = [float(np.mean([V[k][i] == g[i] for i in HARD])) for k in reps]
+    agree_cached = [float(np.mean([V[k][i] == P["M_comm_sonnet5"][i] for i in HARD])) for k in reps]
+    allp = {i: [V[k][i] for k in reps] + [P["M_comm_sonnet5"][i]] for i in HARD}
+    stable = int(sum(1 for i in HARD if len(set(allp[i])) == 1))
+    maj = [collections.Counter(allp[i]).most_common(1)[0][0] for i in HARD]
+    fz = acc(P["B_fuzzy"], HARD)
+    STATS["variance_sonnet5_hard"] = {
+        "repeats": len(reps), "n": int(len(HARD)), "acc_per_repeat": accs, "acc_cached": acc(P["M_comm_sonnet5"], HARD),
+        "mean": float(np.mean(accs)), "sd": float(np.std(accs, ddof=1)), "min": min(accs), "max": max(accs),
+        "agreement_with_cached": agree_cached, "strings_identical_in_all_6_runs": stable,
+        "majority_of_6_acc": float(np.mean([m == g[i] for m, i in zip(maj, HARD)])),
+        "diff_vs_fuzzy_min": min(accs) - fz, "diff_vs_fuzzy_max": max(accs) - fz}
+    print(STATS["variance_sonnet5_hard"])
+
 json.dump(STATS, open(os.path.join(OUT, "paper_stats.json"), "w"), indent=1, default=float)
 print("wrote outputs/paper_stats.json")
 

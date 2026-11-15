@@ -62,6 +62,8 @@ The preregistered secondary endpoint goes the other way. On the 33
 strings with no close dictionary neighbour (best similarity < 0.5) the
 dictionary falls to 0.364 and Sonnet holds 0.758 (+0.39, paired CI
 0.21 to 0.58). n is small and the paired tests were added afterwards.
+Five repeated Sonnet runs on these 33 give 0.727 to 0.758 (SD 0.017),
+so this is not sampling luck.
 Moving the cut to 0.4 or 0.6 keeps the direction (+0.69 at n=16, +0.20
 at n=69) but not the size, so +0.39 should be quoted together with its
 cut.
@@ -120,7 +122,7 @@ python score.py local && python score.py comm
 python probe.py
 python report.py
 python analysis_paper.py            # exploratory stats + figures for paper/
-python variance.py comm 5 --subset hard   # optional: run-to-run variation (k=5 repeats)
+python variance.py comm 5 --subset hard   # run-to-run variation (k=5 repeats); needs claude.ai login, unset ANTHROPIC_API_KEY
 ```
 
 Note on the memorization probe: the 2026-08-09 run received empty

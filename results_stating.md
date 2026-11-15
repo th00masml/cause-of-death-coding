@@ -259,6 +259,13 @@ Direction and significance hold at every cut; the size does not. Quote
 novel strings. At 0.6, folded Sonnet is 0.754. All numbers in
 `outputs/paper_stats.json` (`hard_cut_sensitivity`, `hybrid_tau05_sonnet5`).
 
+**Run-to-run variation (added Nov 2026, post hoc).** Five repeats of the
+33 HARD strings, same prompt, `src/variance.py` (raw:
+`outputs/variance_comm.jsonl`): 0.758, 0.727, 0.727, 0.727, 0.758; mean
+0.739, SD 0.017; original run 0.758. Gap to the dictionary +0.36 to
++0.39 across runs. 25/33 strings got the same chapter in all six runs;
+majority vote of six: 0.758. The 267 non-HARD strings were not repeated.
+
 ## Primary vs exploratory claims
 
 The preregistered **primary endpoint** is full-test accuracy on the 300
