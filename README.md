@@ -87,7 +87,8 @@ is weak and generalization becomes more important.
 
 ## Preprint
 
-The write-up is in `paper/` (`main.tex`, `refs.bib`, figures). Every
+Published on Zenodo: [doi.org/10.5281/zenodo.24834490](https://doi.org/10.5281/zenodo.24834490).
+The source is in `paper/` (`main.tex`, `refs.bib`, figures). Every
 number in it is recomputed from the cached outputs by
 `src/analysis_paper.py`, which also writes `outputs/paper_stats.json`.
 
@@ -96,6 +97,20 @@ both scorings (preregistered labels, Injury folded), the HARD comparison
 at cuts 0.4/0.5/0.6, a bootstrap CI for the routed hybrid, and an error
 analysis: a third of Sonnet's errors are ICD10h coding conventions
 rather than medical errors.
+
+## Use of AI tools
+
+The research question, the preregistration, the benchmark design, the code
+that runs the experiments and the experimental runs themselves are the
+author's own work. Claude (Anthropic) was used as an assistant to draft and
+revise the manuscript, to write the analysis script that recomputes the
+reported statistics from the cached model outputs, to prepare the figures,
+and to review the repository code. The author checked every number against
+the cached outputs, edited the text, and takes full responsibility for the
+content. One of the evaluated systems, Claude Sonnet 5, comes from the same
+vendor as the assistant; the evaluated outputs were produced by the released
+runner scripts in separate print-mode sessions with tools disabled, not in
+the sessions used for writing assistance.
 
 ## Repository layout
 
